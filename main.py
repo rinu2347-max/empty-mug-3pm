@@ -31,7 +31,9 @@ def main() -> int:
     text = here.read_text(encoding="utf-8").strip() if here.exists() else ENTRY
     validate(text)
     print(text)
-    print(f"({len(text)}/{MAX_CHARS} characters)")
+    # Show the headroom too: 106 of 160 used means the line stays punchy
+    # instead of padding itself out to the limit.
+    print(f"({len(text)}/{MAX_CHARS} characters, {MAX_CHARS - len(text)} to spare)")
     for raw in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output"):
         if not raw:
             continue
